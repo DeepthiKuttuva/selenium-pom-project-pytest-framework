@@ -1,5 +1,6 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.common.exceptions import TimeoutException
 class Basepage:
     def __init__(self,driver):
         self.driver=driver
@@ -16,10 +17,10 @@ class Basepage:
         elem.clear()
         elem.send_keys(text)
     def text_of(self,locator:tuple)->str:
-        self.find(locator).text.strip()
+        return self.find(locator).text.strip()
     def is_visible(self,locator:tuple)->str:
         try:
             self.wait.until(EC.visibility_of_element_located(locator))
             return True
-        except:
+        except TimeoutException:
             return False       
